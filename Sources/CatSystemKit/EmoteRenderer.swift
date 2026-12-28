@@ -123,7 +123,7 @@ public final class EmoteRenderer: @unchecked Sendable {
             self.root = root
         }
         var quad: [(Double, Double)]? {
-            guard let rect, let root else { return nil }
+            guard let rect, let root, rect.minX < rect.maxX, rect.minY < rect.maxY else { return nil }
             let p = [root.toParent(rect.minX, rect.minY), root.toParent(rect.maxX, rect.minY),
                      root.toParent(rect.minX, rect.maxY), root.toParent(rect.maxX, rect.maxY)]
             let lx = p.map { $0.0 }.min()!, hx = p.map { $0.0 }.max()!

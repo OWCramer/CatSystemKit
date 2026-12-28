@@ -100,7 +100,7 @@ public final class EmoteModel {
         public let inheritMask: Int
 
         init(label: String, type: Int, parameterize: Int?, maskLabels: [String], meshDivision: Int, frames: [Frame],
-             children: [Layer], shape: Int? = nil, inheritMask: Int = 0x1FC) {
+             children: [Layer], shape: Int? = nil, inheritMask: Int = 0x5FC) {
             self.shape = shape
             self.inheritMask = inheritMask
             self.label = label
@@ -300,7 +300,7 @@ public final class EmoteModel {
                      maskLabels: (value["stencilCompositeMaskLayerList"]?.list ?? []).compactMap(\.string),
                      meshDivision: value["meshDivision"]?.int ?? 16, frames: frames,
                      children: (value["children"]?.list ?? []).map(layer),
-                     shape: type == 1 ? value["shape"]?.int : nil, inheritMask: value["inheritMask"]?.int ?? 0x1FC)
+                     shape: type == 1 ? value["shape"]?.int : nil, inheritMask: value["inheritMask"]?.int ?? 0x5FC)
     }
 
     /// A frame's content, reading only what its `mask` says is there (as M2's player does).
